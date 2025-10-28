@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดาวน์โหลดเอกสาร - ศูนย์บริการประกันภัย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        .download-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .download-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: #3b82f6;
+        }
+        .download-btn {
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-gradient {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-6">
+                <img src="https://img5.pic.in.th/file/secure-sv1/-1fad6784d80061eda.md.png" 
+                     alt="โลโก้บริษัท" 
+                     class="w-24 h-24 mx-auto mb-4 object-contain"
+                     onerror="this.style.display='none'; document.getElementById('fallbackIcon').style.display='block';">
+                <svg id="fallbackIcon" class="w-16 h-16 mx-auto mb-4 text-white hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-bold mb-4">ศูนย์ดาวน์โหลดเอกสาร</h1>
+            <p class="text-xl opacity-90">เอกสารประกันภัย และแบบฟอร์มต่างๆ พร้อมดาวน์โหลด</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- Documents Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Document 1 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"></path>
+                            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2v1a1 1 0 001 1h6a1 1 0 001-1V3a2 2 0 012 2v6.5a1.5 1.5 0 01-1.5 1.5h-7A1.5 1.5 0 016 11.5V5z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">ใบรับรองแพทย์</h3>
+                        <p class="text-sm text-gray-500">ปช.17</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">เอกสารใบรับรองแพทย์สำหรับการเคลมประกันภัย</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1dkLFF5kNdWJSjb56XG1SJcVymqaq4p1C/view?usp=sharing', 'ใบรับรองแพทย์ (ปช.17)')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1dkLFF5kNdWJSjb56XG1SJcVymqaq4p1C/view?usp=sharing', 'ใบรับรองแพทย์ (ปช.17)')" 
+                            class="download-btn flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 2 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">เรียกร้องค่าสินไหมทดแทน</h3>
+                        <p class="text-sm text-gray-500">ปช.16</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">หนังสือเรียกร้องค่าสินไหมทดแทนจากประกันภัย</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1Fx_dv05kSG02V8bUl8lEPUbA4ht2Py8J/view?usp=sharing', 'หนังสือเรียกร้องค่าสินไหมทดแทน (ปช.16)')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1Fx_dv05kSG02V8bUl8lEPUbA4ht2Py8J/view?usp=sharing', 'หนังสือเรียกร้องค่าสินไหมทดแทน (ปช.16)')" 
+                            class="download-btn flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 3 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 8a6 6 0 01-7.743 5.743L10 14l-0.257-0.257A6 6 0 1118 8zM10 2a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm-5.657 2.343a1 1 0 011.414 0l1.414 1.414a1 1 0 11-1.414 1.414L4.343 5.757a1 1 0 010-1.414zM3 10a1 1 0 011-1h2a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">เรียกร้องค่าสินไหมมรณกรรม</h3>
+                        <p class="text-sm text-gray-500">ปช.11</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">หนังสือเรียกร้องค่าสินไหมกรณีมรณกรรม</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1Iq2C9sCEADkkWyK8pud7_bgjRPZKFWiV/view?usp=sharing', 'หนังสือเรียกร้องค่าสินไหมมรณกรรม (ปช.11)')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1Iq2C9sCEADkkWyK8pud7_bgjRPZKFWiV/view?usp=sharing', 'หนังสือเรียกร้องค่าสินไหมมรณกรรม (ปช.11)')" 
+                            class="download-btn flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 4 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4z"></path>
+                            <path fill-rule="evenodd" d="M18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">แจ้งความจำนงโอนเงิน</h3>
+                        <p class="text-sm text-gray-500">ผ่านบัญชีธนาคาร</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">แบบฟอร์มแจ้งความจำนงโอนเงินครบกำหนดสัญญา</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1hp_rqA0Zd6N-f1lS_3lOVoGSRoIBZmsC/view?usp=sharing', 'หนังสือแจ้งความจำนงโอนเงินครบกำหนดสัญญากรมธรรม์ผ่านบัญชีธนาคาร')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1hp_rqA0Zd6N-f1lS_3lOVoGSRoIBZmsC/view?usp=sharing', 'หนังสือแจ้งความจำนงโอนเงินครบกำหนดสัญญากรมธรรม์ผ่านบัญชีธนาคาร')" 
+                            class="download-btn flex-1 bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 5 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">ยินยอมเปิดเผยประวัติ</h3>
+                        <p class="text-sm text-gray-500">และมอบอำนาจ</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">หนังสือยินยอมให้เปิดเผยประวัติการตรวจรักษา</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1Y1ZhFV7gQlALswZSFrgbfARxB87uybD9/view?usp=sharing', 'หนังสือยินยอมให้เปิดเผยประวัติการตรวจรักษา และมอบอำนาจ')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1Y1ZhFV7gQlALswZSFrgbfARxB87uybD9/view?usp=sharing', 'หนังสือยินยอมให้เปิดเผยประวัติการตรวจรักษา และมอบอำนาจ')" 
+                            class="download-btn flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 6 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">หนังสือมอบอำนาจ</h3>
+                        <p class="text-sm text-gray-500">แบบฟอร์มทั่วไป</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">เอกสารมอบอำนาจสำหรับการดำเนินการต่างๆ</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1_eYKS4U8nc1E4gpotXxa_j_l3hawbVhM/view?usp=sharing', 'หนังสือมอบอำนาจ')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1_eYKS4U8nc1E4gpotXxa_j_l3hawbVhM/view?usp=sharing', 'หนังสือมอบอำนาจ')" 
+                            class="download-btn flex-1 bg-yellow-600 hover:bg-yellow-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 7 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-pink-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">หนังสือมอบฉันทะ</h3>
+                        <p class="text-sm text-gray-500">แบบฟอร์มมอบฉันทะ</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">เอกสารมอบฉันทะสำหรับการดำเนินการแทน</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1Djnwe4ePoN0QHXZaQmComDcEDAYw0pi-/view?usp=sharing', 'หนังสือมอบฉันทะ')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1Djnwe4ePoN0QHXZaQmComDcEDAYw0pi-/view?usp=sharing', 'หนังสือมอบฉันทะ')" 
+                            class="download-btn flex-1 bg-pink-600 hover:bg-pink-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 8 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">คำร้องขอเปลี่ยนแปลง</h3>
+                        <p class="text-sm text-gray-500">ปช.108</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">แบบฟอร์มคำร้องขอเปลี่ยนแปลงข้อมูล</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1Q_3zb2B8b5B_lVSrlbHxedMBVQF3wCqy/view?usp=sharing', 'คำร้องขอเปลี่ยนแปลง (ปช.108)')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1Q_3zb2B8b5B_lVSrlbHxedMBVQF3wCqy/view?usp=sharing', 'คำร้องขอเปลี่ยนแปลง (ปช.108)')" 
+                            class="download-btn flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 9 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">หนังสือยินยอมให้หักเงินผ่านบัญชีเงินฝากธนาคารของผู้เอาประกัน</h3>
+                        <p class="text-sm text-gray-500">หักเงินผ่านบัญชี</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">หนังสือยินยอมให้หักเงินผ่านบัญชีเงินฝากธนาคารของผู้เอาประกัน</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1e7T-oul-jKUlyRiZXDTGxET7oqCN-IsB/view?usp=sharing', 'หนังสือยินยอมให้หักเงินผ่านบัญชีเงินฝากธนาคารของผู้เอาประกัน')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1e7T-oul-jKUlyRiZXDTGxET7oqCN-IsB/view?usp=sharing', 'หนังสือยินยอมให้หักเงินผ่านบัญชีเงินฝากธนาคารของผู้เอาประกัน')" 
+                            class="download-btn flex-1 bg-teal-600 hover:bg-teal-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+
+            <!-- Document 10 -->
+            <div class="download-card card-gradient rounded-xl p-6 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                        <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-800 text-lg">แจ้งความประสงค์ยกเว้นภาษี</h3>
+                        <p class="text-sm text-gray-500">ภาษีเงินได้</p>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">แบบฟอร์มแจ้งความประสงค์การใช้สิทธิยกเว้นภาษี</p>
+                <div class="flex gap-2">
+                    <button onclick="viewDocument('https://drive.google.com/file/d/1srlQxDinqT2UOdEx1Mb_dK0o2pzzwXOs/view?usp=sharing', 'แบบฟอร์มแจ้งความประสงค์การใช้สิทธิยกเว้นภาษีเงินได้')" 
+                            class="download-btn flex-1 bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดู
+                    </button>
+                    <button onclick="downloadDocument('https://drive.google.com/file/d/1srlQxDinqT2UOdEx1Mb_dK0o2pzzwXOs/view?usp=sharing', 'แบบฟอร์มแจ้งความประสงค์การใช้สิทธิยกเว้นภาษีเงินได้')" 
+                            class="download-btn flex-1 bg-orange-600 hover:bg-orange-700 text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                        ดาวน์โหลด
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                <div class="text-3xl font-bold text-blue-600 mb-2">10</div>
+                <div class="text-gray-600">เอกสารทั้งหมด</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                <div class="text-3xl font-bold text-green-600 mb-2">PDF</div>
+                <div class="text-gray-600">รูปแบบไฟล์</div>
+            </div>
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg">
+                <div class="text-3xl font-bold text-purple-600 mb-2">10</div>
+                <div class="text-gray-600">พร้อมดาวน์โหลด</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Privacy Policy Section -->
+    <section class="bg-gray-100 py-12 mt-16">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-xl p-8 shadow-lg">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">นโยบายคุ้มครองข้อมูลส่วนบุคคล</h2>
+                
+                <div class="mb-8">
+                    <div class="bg-blue-50 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-blue-800 mb-3">ข้อมูลบริษัท</h3>
+                        <div class="text-gray-700 space-y-2">
+                            <p><strong>บริษัท ไทยประกันชีวิต จำกัด (มหาชน)</strong></p>
+                            <p>📍 123 ถนน รัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพฯ 10400</p>
+                            <p>📞 โทรศัพท์: 02-2470247</p>
+                        </div>
+                    </div>
+                    
+                    <div class="prose max-w-none text-gray-700 leading-relaxed">
+                        <p class="mb-4">
+                            บริษัทฯ ขอแจ้งให้ผู้ใช้บริการทราบว่า บรรดาข้อความ ภาพ เสียง เนื้อหา ชื่อ ชื่อทางการค้า ส่วนประกอบใดๆ ทั้งหมดของเว็บไซต์ 
+                            รวมถึงเครื่องหมายการค้า เครื่องหมายบริการ ลิขสิทธิ์ สิทธิบัตร ความรู้ต่างๆ ที่ปรากฏบนเว็บไซต์ของบริษัทฯ นี้ 
+                            เป็นงานอันได้รับความคุ้มครองตามกฎหมายทรัพย์สินทางปัญญาของไทยโดยชอบด้วยกฎหมายของบริษัทฯ แต่เพียงผู้เดียว
+                        </p>
+                        
+                        <div class="bg-red-50 border-l-4 border-red-400 p-4 my-6">
+                            <p class="text-red-800">
+                                <strong>คำเตือน:</strong> หากบุคคลใดลอกเลียน ปลอมแปลง ทำซ้ำ ดัดแปลง เผยแพร่ต่อสาธารณชน จำหน่าย มีไว้ให้เช่า 
+                                หรือกระทำการใดๆ ในลักษณะที่เป็นการแสวงหาประโยชน์ทางการค้าหรือประโยชน์โดยมิชอบ ไม่ว่าโดยประการใดๆ 
+                                จากทรัพย์สินทางปัญญาดังกล่าวข้างต้น โดยไม่ได้รับอนุญาตจากบริษัทฯ 
+                                บริษัทฯ จะดำเนินการตามกฎหมายกับผู้ทำละเมิดสิทธิดังกล่าวโดยทันที
+                            </p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+                            <div class="text-center p-4 bg-blue-50 rounded-lg">
+                                <div class="text-2xl mb-2">🔒</div>
+                                <h4 class="font-semibold text-blue-800">ความปลอดภัย</h4>
+                                <p class="text-sm text-gray-600">ข้อมูลของคุณได้รับการคุ้มครอง</p>
+                            </div>
+                            <div class="text-center p-4 bg-green-50 rounded-lg">
+                                <div class="text-2xl mb-2">⚖️</div>
+                                <h4 class="font-semibold text-green-800">ตามกฎหมาย</h4>
+                                <p class="text-sm text-gray-600">ปฏิบัติตามกฎหมายไทย</p>
+                            </div>
+                            <div class="text-center p-4 bg-purple-50 rounded-lg">
+                                <div class="text-2xl mb-2">©️</div>
+                                <h4 class="font-semibold text-purple-800">ลิขสิทธิ์</h4>
+                                <p class="text-sm text-gray-600">เนื้อหาได้รับการคุ้มครอง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">บริษัท ไทยประกันชีวิต จำกัด (มหาชน)</h3>
+                    <p class="text-gray-300 text-sm">ศูนย์ดาวน์โหลดเอกสารประกันภัย</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">ติดต่อเรา</h3>
+                    <div class="text-gray-300 text-sm space-y-2">
+                        <p>📍 123 ถนน รัชดาภิเษก แขวงดินแดง</p>
+                        <p>เขตดินแดง กรุงเทพฯ 10400</p>
+                        <p>📞 02-2470247</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">บริการ</h3>
+                    <div class="text-gray-300 text-sm space-y-2">
+                        <p>• ดาวน์โหลดเอกสาร</p>
+                        <p>• แบบฟอร์มประกันภัย</p>
+                        <p>• บริการลูกค้า 24/7</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-6 text-center">
+                <p class="text-gray-300">&copy; 2024 บริษัท ไทยประกันชีวิต จำกัด (มหาชน). สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-8 max-w-md mx-4 text-center">
+            <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-2">เปิดลิงก์สำเร็จ!</h3>
+            <p class="text-gray-600 mb-6">กำลังเปิดหน้าดาวน์โหลดในแท็บใหม่</p>
+            <button onclick="closeModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg">
+                ปิด
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function viewDocument(url, title) {
+            // Open Google Drive view link directly
+            window.open(url, '_blank');
+            
+            // Show success modal
+            document.getElementById('successModal').classList.remove('hidden');
+            document.querySelector('#successModal h3').textContent = 'เปิดเอกสารสำเร็จ!';
+            document.querySelector('#successModal p').textContent = 'กำลังเปิดเอกสารในแท็บใหม่';
+            
+            // Auto close modal after 3 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+
+        function downloadDocument(url, title) {
+            // Convert Google Drive view link to direct download link
+            const fileId = url.match(/\/d\/([a-zA-Z0-9-_]+)/)[1];
+            const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+            
+            // Open in new tab
+            window.open(downloadUrl, '_blank');
+            
+            // Show success modal
+            document.getElementById('successModal').classList.remove('hidden');
+            document.querySelector('#successModal h3').textContent = 'เปิดลิงก์สำเร็จ!';
+            document.querySelector('#successModal p').textContent = 'กำลังเปิดหน้าดาวน์โหลดในแท็บใหม่';
+            
+            // Auto close modal after 3 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Add download tracking
+        let downloadCount = 0;
+        const originalDownload = downloadDocument;
+        downloadDocument = function(url, title) {
+            downloadCount++;
+            console.log(`ดาวน์โหลด: ${title} (ครั้งที่ ${downloadCount})`);
+            originalDownload(url, title);
+        };
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97cc39dac637cde6',t:'MTc1NzQ3OTAwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
